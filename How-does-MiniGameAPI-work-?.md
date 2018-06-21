@@ -5,7 +5,7 @@ Here is an explanation of what they are :
 
 ### StandardFeature 
 
-A StandardFeature is a content that you instantiate then add as a feature in the MiniGameCore instance. For example, you can create a `TeamManager` (which is a StandardFeature) in order to manage teams. There can **only be one StandardFeature by type**, so you cannot instantiate 2 `TeamManager` for example.
+In the mini games, there are mechanics that you see all the time. TeamManager, Division of the mini game in steps (e.g "Waiting", "Playing", "End"), and a lot of others are always almost the same in the mini games. A StandardFeature is an object that represents one of these mechanics. For example, you can create a `TeamManager` (which is a StandardFeature) in order to manage teams. Or maybe a GameDivision, object that manage game steps. There can **only be one StandardFeature by type**, so you cannot instantiate 2 `TeamManager` for example.
 
 A StandardFeature can also contains SubFeatures, their utility will be explained below
 
