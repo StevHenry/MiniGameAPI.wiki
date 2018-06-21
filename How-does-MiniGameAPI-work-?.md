@@ -83,4 +83,5 @@ public class PlayingStateExample implements StateChangeAction, ItemActionnable {
 		return items;
 	}
 }
-``` These interfaces are just used to say "I have actions to execute that are linked to my StateChangeAction". If the ItemInteraction (in this example) is correctly linked, the program will automatically prepare the interactions with the defined items if the State is enabled. In other terms, as soon as PlayingStateExample is enabled, if a click occurs with a nether star, `execute(PlayerInteractEvent)` will be called
+```
+These interfaces are just used to say "I have actions to execute that are linked to my StateChangeAction". If the ItemInteraction (in this example) is correctly linked, the program will automatically prepare the interactions with the defined items if the State is enabled. In other terms, as soon as PlayingStateExample is enabled, if a click occurs with a nether star, `execute(PlayerInteractEvent)` will be called
