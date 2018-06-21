@@ -5,15 +5,17 @@ Here is an explanation of what they are :
 
 ### StandardFeature 
 
-In the mini games, there are mechanics that you see all the time. A mechanic to use teams, Division of the mini game in steps (e.g "Waiting", "Playing", "End"), and a lot of others are always almost the same in the mini games. A StandardFeature is an object that represents one of these mechanics. For example, you can create a `TeamManager` (which is a StandardFeature) in order to manage teams. Or maybe a GameDivision, object that manage game steps. There can **only be one StandardFeature by type**, so you cannot instantiate 2 `TeamManager` for example.
+In the mini games, there are mechanics that you see all the time. Systems to use teams, Division of the mini game in steps (e.g "Waiting", "Playing", "End"), A Content that manages join / exit actions, all of thems are always almost the same in all mini games. Here comes the idea of StandartFeature.
+
+A StandardFeature is an object that represents one of these mechanics. For example, you can create a `TeamManager` (which is a StandardFeature) in order to manage teams. Or maybe a GameDivision, object that manage game steps. There can **only be one StandardFeature by type**, so you cannot instantiate 2 `TeamManager` for example.
 
 A StandardFeature can also contains SubFeatures, their utility will be explained below
 
 ### SubFeature
 
-A SubFeature cannot be added as a feature in the core, obviously because it is not a StandardFeature. It only adds precise content in the define Feature. The method `link(MultiLinkableFeature optional)` **must** be called to add the SubFeature into the StandardFeature. 
+A SubFeature cannot be added as a feature in the core, obviously because it is not a StandardFeature, it is not independent. It only adds precise content in the define StandardFeature. The method `link(MultiLinkableFeature optional)` **must** be called to add the SubFeature into the StandardFeature. 
 
-In this case (A SubFeature added in a StandardFeature), the parameter in the `link` method will **always** be set to null.
+In this case (A SubFeature added in a StandardFeature), the parameter in the `link` method will **always** be set to null, but we will see other different cases later.
 
 As an example, let's look at `TeamChat` (which is a SubFeature of TeamManager). Obviously, you cannot add a TeamChat as a feature in the core independently, if no team is created it doesn't make sense. So, by default a TeamManager doesn't manage the chat, but you can add this SubFeature by calling the `link` method in the TeamChat instance.
 
