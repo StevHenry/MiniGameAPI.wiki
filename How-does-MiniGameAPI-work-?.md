@@ -11,4 +11,6 @@ It can contains SubFeatures, their utility will be explained below
 
 **SubFeature**
 
-A SubFeature cannot be added as a feature in the core, obviously because it is not a StandardFeature. It only adds precise content in the define Feature. The method `link(MultiLinkableFeature optional)` **must** be called to add the SubFeature into the StandardFeature. In this case (A SubFeature added in a StandardFeature), the parameter in the `link` method will always be set to null.
+A SubFeature cannot be added as a feature in the core, obviously because it is not a StandardFeature. It only adds precise content in the define Feature. The method `link(MultiLinkableFeature optional)` **must** be called to add the SubFeature into the StandardFeature. 
+
+In this case (A SubFeature added in a StandardFeature), the parameter in the `link` method will always be set to null.
