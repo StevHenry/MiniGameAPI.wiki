@@ -46,7 +46,7 @@ Here is the common mistakes you could do :
 
 * `StateChangeAction` is not a SubFeature, for exactly the same reasons as `Team`
 
-* `Respawn` **is** a SubFeature. We can say that a RespawnManager doesn't make any sense without some Respawns, but a Respawn doesn't really belong to a RespawnManager, except if RespawnManager is used as a StandardFeature (It is a PolyvalentFeature). In fact, a Respawn can be linked to a StateChangeAction.
+* `Respawn` and `CustomItem` are not SubFeatures despite the fact that they can be used in a multi featuring system. They are still "connected" with a `RespawnManager` / `ItemInteraction`, and these two Features need also `Respawn` and `CustomItem`
 
 * `ItemActionnable`, `JoinLeaveAction` and `RespawnAction` are **neither Features nor MultiLinkable**. They are just interfaces that you implement when you link `ItemInteraction`, `JoinLeaveManager` or `RespawnManager` and then add a specific `StateChangeAction`. This example can help : 
 
