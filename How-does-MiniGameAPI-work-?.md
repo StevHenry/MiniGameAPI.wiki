@@ -27,7 +27,7 @@ You could be interested in two options :
 
 1. You want to manage the entrances / exit in a uniform way. Whatever can happens, if a player join the server an action `x` will be executed, and if a player leaves an action `y` will be executed. In this case you want to use a StandardFeature and add it as a feature in the MiniGameCore
 
-2. You want to manage the entrances / exit **depending of the state of the game**. In this case, JoinLeaveManager can be used as a SubFeature, directly linked to GameDivision (GameDivision is a StandardFeature that create states in your games, e.g "Waiting", "Playing", "End"). Why ? Simply because the join and exit actions will depend of the state of the game. The API know that JoinLeaveManager can be linked to GameDivision, so everything is going to be done automatically. To see a complete example, see the [examples](https://github.com/lolilolulolilol/MiniGameAPI/wiki/How-does-MiniGameAPI-work-%3F)
+2. You want to manage the entrances / exit **depending of the state of the game**. In this case, JoinLeaveManager can be used as a SubFeature, directly linked to GameDivision (GameDivision is a StandardFeature that create states in your games, e.g "Waiting", "Playing", "End"). Why ? Simply because the join and exit actions will depend of the state of the game. The API know that JoinLeaveManager can be linked to GameDivision, so everything is going to be done automatically. To see a complete example, see the [examples](https://github.com/lolilolulolilol/MiniGameAPI/wiki/Create-your-project)
 
 ### MultiLinkable
 
@@ -35,7 +35,7 @@ Well, MultiLinkable is probably the most difficult term to understand. As we saw
 
 Let's look at an example to understand better this concept : 
 
-We create a `TeamManager` that contains `Team`s. And in a specific team, we want to add a SubFeature called `TeamOption`. Although, `Team` is not a StandardFeature but a MultiLinkable. You may wonder why it is not a SubFeature, for the answer check `To not mix up` below. So, we cannot link directly this SubFeature to the Feature Team, because there are many teams, this is why we have to precise which Team, by completing the parameter in the method `link(MultiLinkable)`. Again, see the [examples](https://github.com/lolilolulolilol/MiniGameAPI/wiki/How-does-MiniGameAPI-work-%3F) for further information
+We create a `TeamManager` that contains `Team`s. And in a specific team, we want to add a SubFeature called `TeamOption`. Although, `Team` is not a StandardFeature but a MultiLinkable. You may wonder why it is not a SubFeature, for the answer check `To not mix up` below. So, we cannot link directly this SubFeature to the Feature Team, because there are many teams, this is why we have to precise which Team, by completing the parameter in the method `link(MultiLinkable)`. Again, see the [examples](https://github.com/lolilolulolilol/MiniGameAPI/wiki/Create-your-project) for further information
 
 ## To not mix up
 Here is the common mistakes you could do : 
