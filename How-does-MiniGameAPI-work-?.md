@@ -47,4 +47,44 @@ Here is the common mistakes you could do :
 *ItemActionnable, JoinLeaveAction and RespawnAction are **neither Features nor MultiLinkable**. They are just interfaces that you implement when you link ItemInteraction, JoinLeaveManager or RespawnManager and then add a specific StateChangeAction. This example can help : 
 
 ``` 
-``` 
+public class PlayingStateExample implements StateChangeAction, ItemActionnable {
+
+	private List<CustomItem> items;
+	
+	public PlayingStateExample(MiniGameCore core) {
+		
+		this.items = new ArrayList<CustomItem>();
+		createEndItem(core);
+	}
+	
+	private void createEndItem(MiniGameCore core) {
+		
+		ItemStack endItem = new ItemStack(Material.NETHER_STAR);
+		
+		new CustomItem(core, endItem, (Action) null) {
+			
+			@Override
+			public void execute(PlayerInteractEvent event) {
+				
+				GameDivision division = core.getFeature(GameDivision.class).get();
+				StateChangeAction endAction = division.getStateByIndex(division.getCurrentStepIndex() + 1);
+				((EndStateExample) endAction).setWinner(event.getPlayer());
+				
+				division.changeStep();
+			}
+                // "this" refers to the StateChangeExample
+		}.link(this);
+	}
+
+	@Override
+	public void executeWhenSet() {
+
+		System.out.println("The Game has started !");
+	}
+
+	@Override
+	public List<CustomItem> getItems() {
+		return items;
+	}
+}
+``` These interfaces are just used to say "I have actions to execute that are linked to my StateChangeAction". If the ItemInteraction (in this example) is correctly linked, the program will automatically prepare the interactions with the defined items if the State is enabled
