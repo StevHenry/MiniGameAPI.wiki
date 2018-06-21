@@ -1,11 +1,11 @@
-If you understand what StandardFearue, SubFeature, PolyvalentFeature and MultiLinkableFeature are, you basically understand how MiniGameAPI works.
+If you understand what StandardFearue, SubFeature, PolyvalentFeature and MultiLinkable are, you basically understand how MiniGameAPI works.
 
 ***
 Here is an explanation of what they are : 
 
 ### StandardFeature 
 
-A StandardFeature is a content that you instantiate then add as a feature in the MiniGameCore instance. For example, you can create a `TeamManager` (which is a StandardFeature) in order to manage teams
+A StandardFeature is a content that you instantiate then add as a feature in the MiniGameCore instance. For example, you can create a `TeamManager` (which is a StandardFeature) in order to manage teams. There can **only be one StandardFeature by type**, so you cannot instantiate 2 `TeamManager` for example.
 
 A StandardFeature can also contains SubFeatures, their utility will be explained below
 
@@ -17,7 +17,7 @@ In this case (A SubFeature added in a StandardFeature), the parameter in the `li
 
 As an example, let's look at `TeamChat` (which is a SubFeature of TeamManager). Obviously, you cannot add a TeamChat as a feature in the core independently, if no team is created it doesn't make sense. So, by default a TeamManager doesn't manage the chat, but you can add this SubFeature by calling the `link` method in the TeamChat instance.
 
-###PolyvalentFeature
+### PolyvalentFeature
 
 A PolyvalentFeature is an object that can be a StandardFeature (in this case you have to call `addAsFeature()`) **or** 
 a SubFeature (in this case you have to call the `link` method.
@@ -27,4 +27,24 @@ You could be interested in two options :
 
 1. You want to manage the entrances / exit in a uniform way. Whatever can happens, if a player join the server an action `x` will be executed, and if a player leaves an action `y` will be executed. In this case you want to use a StandardFeature and add it as a feature in the MiniGameCore
 
-2. You want to manage the entrances / exit **depending of the state of the game**. In this case, JoinLeaveManager can be used as a SubFeature, directly linked to GameDivision (GameDivision is a StandardFeature that create states in your games, e.g "Waiting", "Playing", "End"). Why ? Simply because the join and exit actions will depend of the state of the game. The API know that JoinLeaveManager can be linked to GameDivision, so everything is going to be done automatically. To know how to finish this example, see the [examples](https://github.com/lolilolulolilol/MiniGameAPI/wiki/How-does-MiniGameAPI-work-%3F)
+2. You want to manage the entrances / exit **depending of the state of the game**. In this case, JoinLeaveManager can be used as a SubFeature, directly linked to GameDivision (GameDivision is a StandardFeature that create states in your games, e.g "Waiting", "Playing", "End"). Why ? Simply because the join and exit actions will depend of the state of the game. The API know that JoinLeaveManager can be linked to GameDivision, so everything is going to be done automatically. To see a complete example, see the [examples](https://github.com/lolilolulolilol/MiniGameAPI/wiki/How-does-MiniGameAPI-work-%3F)
+
+### MultiLinkable
+
+Well, MultiLinkable is probably the most difficult term to understand. As we saw above, we can easily link a SubFeature to a StandardFeature. But in some cases, we may also need to link a SubFeature to an object that isn't a StandardFeature (a MultiLinkable as we will see below).
+
+Let's look at an example to understand better this concept : 
+
+We create a `TeamManager` that contains `Team`s. And in a specific team, we want to add a SubFeature called `TeamOption`. Although, `Team` is not a StandardFeature. So we cannot link directly this SubFeature to the Feature Team, because there are many teams, this is why we have to precise which Team, by completing the parameter in the method `link(MultiLinkable)`. Again, see the [examples](https://github.com/lolilolulolilol/MiniGameAPI/wiki/How-does-MiniGameAPI-work-%3F) for further information
+
+## To not mix up
+Here is the common mistakes you could do : 
+
+* Team is not a SubFeature. Why ? Because if it was, the concept of Features wouldn't be respected. In fact, the purpose of a Feature is to be **optional**. You add a Feature only if you want. Although, if you create a `TeamManager` you have to create Teams, it's not optional anymore otherwise it wouldn't make any sense to have a TeamManager without teams. This explains why the interface is named `MultiLinkable` and not `MultiSubFeature`.
+
+* StateChangeAction is not a SubFeature, for exactly the same reasons as `Team`
+
+*ItemActionnable, JoinLeaveAction and RespawnAction are **neither Features nor MultiLinkable**. They are just interfaces that you implement when you link ItemInteraction, JoinLeaveManager or RespawnManager and then add a specific StateChangeAction. This example can help : 
+
+``` 
+``` 
