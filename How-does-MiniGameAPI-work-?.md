@@ -1,0 +1,1 @@
+If you understand what StandartFearue, SubFeature, PolyvalentFeature and MultiLinkableFeature are, you basically understand how MiniGameAPI works.
