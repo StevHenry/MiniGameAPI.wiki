@@ -9,4 +9,54 @@ Now that you perfectly know how to use the MiniGameAPI, let's look at how you st
 
 * If you want to add sub features, make sure that you add the parent feature in the core before linking the sub feature
 
-Here is a simple example of what you can create your project :
+Here is a simple example of what you can create your project : 
+
+```
+public class MiniGameMain extends JavaPlugin {
+    
+    @Override
+    public void onEnable() {
+        
+        MiniGameCore core = new MiniGameCore();
+        TeamManager tManager = new TeamManager();
+        tManager.addAsFeature();
+
+        new Team("Red team", ChatColor.RED, core).link(null);
+    }
+}
+```
+
+* We created a MiniGameCore in the `onEnable()` (It can be created anywhere)
+* We added the StandartFeature TeamManager as a feature
+* We added a new Team that we linked by calling `link(null)`
+
+***
+The link parameter is in fact a GameAction. The parameter can be set to a GameAction in case the sub feature's parent is a sub feature itself as well. In our example, the team's parent feature is a Standard one, so we set the param to null
+***
+
+Let's now take an example using multi sub featuring, in other words an example that contains a sub feature's parent which is a sub feature as well
+
+```
+public class MiniGameMain extends JavaPlugin {
+    
+    @Override
+    public void onEnable() {
+        
+        MiniGameCore core = new MiniGameCore();
+        TeamManager tManager = new TeamManager();
+        tManager.addAsFeature();
+
+        Team reds = new Team("Red team", ChatColor.RED, core).link(null);
+
+        new TeamOption(this, core) {
+
+            @Override
+            public void manageFriendlyFire(EntityDamageByEntityEvent event) {
+
+                (Player) event.getPlayer().sendMessage("A Team mate punched you");
+            }
+        }.link(reds);
+
+    }
+}
+```
