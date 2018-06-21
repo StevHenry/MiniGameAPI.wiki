@@ -42,13 +42,13 @@ We create a `TeamManager` that contains `Team`s. And in a specific team, we want
 ## To not mix up
 Here is the common mistakes you could do : 
 
-* Team is not a SubFeature. Why ? Because if it was, the concept of Features wouldn't be respected. In fact, the purpose of a Feature is to be **optional**. You add a Feature only if you want. Although, if you create a `TeamManager` you have to create Teams, it's not optional anymore otherwise it wouldn't make any sense to have a TeamManager without teams. This is why Team is not a Feature (So it's not a SubFeature). This explains why the interface is named `MultiLinkable` and not `MultiSubFeature` as well.
+* `Team` is not a SubFeature. Why ? Because if it was, the concept of Features wouldn't be respected. In fact, the purpose of a Feature is to be **optional**. You add a Feature only if you want. Although, if you create a `TeamManager` you have to create Teams, it's not optional anymore otherwise it wouldn't make any sense to have a TeamManager without teams. And the inverse is the same. You can not create a `Team` without a `TeamManager`. This is why Team is not a Feature (So it's not a SubFeature). This explains why the interface is named `MultiLinkable` and not `MultiSubFeature` as well.
 
-* StateChangeAction is not a SubFeature, for exactly the same reasons as `Team`
+* `StateChangeAction` is not a SubFeature, for exactly the same reasons as `Team`
 
-* Respawn is not a SubFeature, for exactly the same reasons as `Team` and `StateChangeAction`
+* `Respawn` **is** a SubFeature. We can say that a RespawnManager doesn't make any sense without some Respawns, but a Respawn doesn't really belong to a RespawnManager, except if RespawnManager is used as a StandardFeature (It is a PolyvalentFeature). In fact, a Respawn can be linked to a StateChangeAction.
 
-* ItemActionnable, JoinLeaveAction and RespawnAction are **neither Features nor MultiLinkable**. They are just interfaces that you implement when you link ItemInteraction, JoinLeaveManager or RespawnManager and then add a specific StateChangeAction. This example can help : 
+* `ItemActionnable`, `JoinLeaveAction` and `RespawnAction` are **neither Features nor MultiLinkable**. They are just interfaces that you implement when you link `ItemInteraction`, `JoinLeaveManager` or `RespawnManager` and then add a specific `StateChangeAction`. This example can help : 
 
 ``` 
 public class PlayingStateExample implements StateChangeAction, ItemActionnable {
