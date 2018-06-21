@@ -46,6 +46,8 @@ Here is the common mistakes you could do :
 
 * StateChangeAction is not a SubFeature, for exactly the same reasons as `Team`
 
+* Respawn is not a SubFeature, for exactly the same reasons as `Team` and `StateChangeAction`
+
 * ItemActionnable, JoinLeaveAction and RespawnAction are **neither Features nor MultiLinkable**. They are just interfaces that you implement when you link ItemInteraction, JoinLeaveManager or RespawnManager and then add a specific StateChangeAction. This example can help : 
 
 ``` 
