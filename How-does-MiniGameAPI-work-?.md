@@ -1,4 +1,4 @@
-If you understand what StandardFearue, SubFeature, PolyvalentFeature and MultiLinkable are, you basically understand how MiniGameAPI works.
+If you understand what StandardFeature, SubFeature, PolyvalentFeature and MultiLinkable are, you basically understand how MiniGameAPI works.
 
 ***
 Here is an explanation of what they are : 
