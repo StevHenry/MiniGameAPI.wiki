@@ -11,7 +11,7 @@ Now that you perfectly know how to use the MiniGameAPI, let's look at how you st
 
 Here is a simple example of what you can create your project : 
 
-```
+```java
 public class MiniGameMain extends JavaPlugin {
     
     @Override
@@ -34,29 +34,36 @@ public class MiniGameMain extends JavaPlugin {
 The link parameter is in fact a GameAction. The parameter can be set to a GameAction in case the sub feature's parent is a sub feature itself as well. In our example, the team's parent feature is a Standard one, so we set the param to null
 ***
 
-Let's now take an example using multi sub featuring, in other words an example that contains a sub feature's parent which is a sub feature as well
+Let's now take an example using multi sub featuring, in other words an example that contains a sub feature's parent which is not a StandardFeature
 
-```
+```java
 public class MiniGameMain extends JavaPlugin {
     
     @Override
     public void onEnable() {
         
-        MiniGameCore core = new MiniGameCore();
-        TeamManager tManager = new TeamManager();
-        tManager.addAsFeature();
+        // instance of the MiniGameCore
+	MiniGameCore core = new MiniGameCore();
+		
+	// creation of the StandardFeature
+	TeamManager tManager = new TeamManager(core);
+	// Adding as feature
+	tManager.addAsFeature();
 
-        Team reds = new Team("Red team", ChatColor.RED, core).link(null);
+	// Creating a Team (note : Team implements MultiLinkable, it is NOT a feature)
+	Team reds = new Team("Red team", ChatColor.RED, core);
 
-        new TeamOption(this, core) {
+	// TeamOption is the SubFeature of Team, we have a multi sub feature architecture
+	new TeamOption(this, core) {
 
-            @Override
-            public void manageFriendlyFire(EntityDamageByEntityEvent event) {
+		@Override
+		public void manageFriendlyFire(EntityDamageByEntityEvent event) {
 
-                (Player) event.getPlayer().sendMessage("A Team mate punched you");
-            }
-        }.link(reds);
-
+			((Player) event).getPlayer().sendMessage("A Team mate punched you");
+		}
+	}.link(reds);
+		
+	tManager.addNewTeam(reds);
     }
 }
 ```
