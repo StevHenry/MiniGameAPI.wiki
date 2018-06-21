@@ -31,7 +31,7 @@ public class MiniGameMain extends JavaPlugin {
 * We added a new Team in the TeamManager (Remember, `Team` is **not** a feature)
 
 ***
-The parameter in the method `link` is in fact an optional MultiLinkable. The parameter can be set to a MultiLinkable in case the sub feature's parent is not a StandardFeature. See [How does the API work]() for further information. In our example, the team's parent feature is a StandardFeature, so we set the param to null
+The parameter in the method `link` is in fact an optional MultiLinkable. The parameter can be set to a MultiLinkable in case the sub feature's parent is not a StandardFeature. See [How does the API work](https://github.com/lolilolulolilol/MiniGameAPI/wiki/How-does-MIniGameAPI-work-%3F) for further information. In our example, the team's parent feature is a StandardFeature, so we set the param to null
 ***
 
 Let's now take an example using multi sub featuring, in other words an example that contains a sub feature's parent which is not a StandardFeature
