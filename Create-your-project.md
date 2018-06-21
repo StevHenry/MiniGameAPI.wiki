@@ -1,5 +1,5 @@
 ## Starting to code
-Now that you perfectly know how to use the MiniGameAPI, let's look at how you start a project
+Now that you should perfectly know the concepts of the MiniGameAPI, let's have a look at how you start a project
 
 * You have to set up your project as a normal plugin, by extending your main class to JavaPlugin and overriding `onEnable()` method
 
