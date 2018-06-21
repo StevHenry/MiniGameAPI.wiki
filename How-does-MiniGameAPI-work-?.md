@@ -13,4 +13,15 @@ It can contains SubFeatures, their utility will be explained below
 
 A SubFeature cannot be added as a feature in the core, obviously because it is not a StandardFeature. It only adds precise content in the define Feature. The method `link(MultiLinkableFeature optional)` **must** be called to add the SubFeature into the StandardFeature. 
 
-In this case (A SubFeature added in a StandardFeature), the parameter in the `link` method will always be set to null.
+In this case (A SubFeature added in a StandardFeature), the parameter in the `link` method will **always** be set to null.
+
+**PolyvalentFeature**
+A PolyvalentFeature is an object that can be a StandardFeature (in this case you have to call `addAsFeature()`) **or** 
+a SubFeature (in this case you have to call the `link` method.
+Let's see an example of a PolyvalentFeature : JoinLeaveManager. JoinLeaveManager allows you to manage the entrances and exits of the players.
+
+You could be interested in two options : 
+
+1. You want to manage the entrances / exit in a uniform way. Whatever can happens, if a player join the server an action `x` will be executed, and if a player leaves an action `y` will be executed
+
+2. You want to manage the entrances / exit **depending of the state of the game**. In this case, JoinLeaveManager can be used as a SubFeature, directly linked to GameDivision (GameDivision is a StandardFeature that create states in your games, e.g "Waiting", "Playing", "End")
