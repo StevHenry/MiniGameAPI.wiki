@@ -48,7 +48,7 @@ Here is the common mistakes you could do :
 
 * `Respawn` and `CustomItem` are not SubFeatures despite the fact that they can be used in a multi featuring system. They are still "connected" with a `RespawnManager` / `ItemInteraction`, and these two PolyvalentFeatures need also `Respawn`s and `CustomItem`s to work
 
-* `ItemActionnable`, `JoinLeaveAction` and `RespawnAction` are **neither Features nor MultiLinkable**. They are just interfaces that you implement when you link `ItemInteraction`, `JoinLeaveManager` or `RespawnManager` and then add a specific `StateChangeAction`. This example can help : 
+* `ItemActionnable`, `JoinLeaveAction` and `RespawnAction` are **neither Features nor MultiLinkables**. They are just interfaces that you implement when you link `ItemInteraction`, `JoinLeaveManager` or `RespawnManager` and then add a specific `StateChangeAction`. This example can help : 
 
 ``` 
 public class PlayingStateExample implements StateChangeAction, ItemActionnable {
