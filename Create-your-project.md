@@ -21,7 +21,7 @@ public class MiniGameMain extends JavaPlugin {
         TeamManager tManager = new TeamManager();
         tManager.addAsFeature();
 
-        new Team("Red team", ChatColor.RED, core).link(null);
+        tManager.addNewTeam(new Team("Red team", ChatColor.RED, core));
     }
 }
 ```
