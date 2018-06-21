@@ -1,3 +1,4 @@
 **Getting Started**
 
-*[How MiniGameAPI works]()
+* [How MiniGameAPI works](https://github.com/lolilolulolilol/MiniGameAPI/wiki/How-does-MIniGameAPI-work-%3F)
+* [Create your project]()
