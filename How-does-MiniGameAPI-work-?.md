@@ -35,7 +35,7 @@ Well, MultiLinkable is probably the most difficult term to understand. As we saw
 
 Let's look at an example to understand better this concept : 
 
-We create a `TeamManager` that contains `Team`s. And in a specific team, we want to add a SubFeature called `TeamOption`. Although, `Team` is not a StandardFeature but a MultiLinkable. You may wonder why it is not a SubFeature, for the answer check `To not mix up` below. So, we cannot link directly this SubFeature to the Feature Team, because there are many teams, this is why we have to precise which Team, by completing the parameter in the method `link(MultiLinkable)`. Again, see the [examples](https://github.com/lolilolulolilol/MiniGameAPI/wiki/Create-your-project) for further information
+We create a `TeamManager` that contains `Team`s. And in a specific team, we want to add a SubFeature called `TeamOption`. Although, `Team` is not a StandardFeature but a MultiLinkable. You may wonder why is not Team a SubFeature, for the answer check `To not mix up` below. So, we cannot link directly this SubFeature to the Feature Team, because there are many teams, this is why we have to precise which Team, by completing the parameter in the method `link(MultiLinkable)`. Again, see the [examples](https://github.com/lolilolulolilol/MiniGameAPI/wiki/Create-your-project) for further information
 
 ## To not mix up
 Here is the common mistakes you could do : 
