@@ -9,7 +9,7 @@ Now that you perfectly know how to use the MiniGameAPI, let's look at how you st
 
 * If you want to add sub features, make sure that you add the parent feature in the core before linking the sub feature
 
-Here is a simple example of what you can create your project : 
+Here is a simple example of how you can create your project : 
 
 ```java
 public class MiniGameMain extends JavaPlugin {
@@ -28,10 +28,10 @@ public class MiniGameMain extends JavaPlugin {
 
 * We created a MiniGameCore in the `onEnable()` (It can be created anywhere)
 * We added the StandartFeature TeamManager as a feature
-* We added a new Team that we linked by calling `link(null)`
+* We added a new Team in the TeamManager (Remember, `Team` is **not** a feature)
 
 ***
-The link parameter is in fact a GameAction. The parameter can be set to a GameAction in case the sub feature's parent is a sub feature itself as well. In our example, the team's parent feature is a Standard one, so we set the param to null
+The parameter in the method `link` is in fact an optional MultiLinkable. The parameter can be set to a MultiLinkable in case the sub feature's parent is not a StandardFeature. See [How does the API work]() for further information. In our example, the team's parent feature is a StandardFeature, so we set the param to null
 ***
 
 Let's now take an example using multi sub featuring, in other words an example that contains a sub feature's parent which is not a StandardFeature
