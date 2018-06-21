@@ -7,4 +7,6 @@ Now that you perfectly know how to use the MiniGameAPI, let's look at how you st
 
 * If you want to add a feature, just instanciate it and add it in the MiniGameCore by calling `addAsFeature()`
 
-* If you want to add sub features, make sure that you add the parent feature in the core and then link the sub feature
+* If you want to add sub features, make sure that you add the parent feature in the core before linking the sub feature
+
+Here is a simple example of what you can create your project :
