@@ -35,12 +35,12 @@ Well, MultiLinkable is probably the most difficult term to understand. As we saw
 
 Let's look at an example to understand better this concept : 
 
-We create a `TeamManager` that contains `Team`s. And in a specific team, we want to add a SubFeature called `TeamOption`. Although, `Team` is not a StandardFeature. So we cannot link directly this SubFeature to the Feature Team, because there are many teams, this is why we have to precise which Team, by completing the parameter in the method `link(MultiLinkable)`. Again, see the [examples](https://github.com/lolilolulolilol/MiniGameAPI/wiki/How-does-MiniGameAPI-work-%3F) for further information
+We create a `TeamManager` that contains `Team`s. And in a specific team, we want to add a SubFeature called `TeamOption`. Although, `Team` is not a StandardFeature but a MultiLinkable. You may wonder why it is not a SubFeature, for the answer check `To not mix up` below. So, we cannot link directly this SubFeature to the Feature Team, because there are many teams, this is why we have to precise which Team, by completing the parameter in the method `link(MultiLinkable)`. Again, see the [examples](https://github.com/lolilolulolilol/MiniGameAPI/wiki/How-does-MiniGameAPI-work-%3F) for further information
 
 ## To not mix up
 Here is the common mistakes you could do : 
 
-* Team is not a SubFeature. Why ? Because if it was, the concept of Features wouldn't be respected. In fact, the purpose of a Feature is to be **optional**. You add a Feature only if you want. Although, if you create a `TeamManager` you have to create Teams, it's not optional anymore otherwise it wouldn't make any sense to have a TeamManager without teams. This explains why the interface is named `MultiLinkable` and not `MultiSubFeature`.
+* Team is not a SubFeature. Why ? Because if it was, the concept of Features wouldn't be respected. In fact, the purpose of a Feature is to be **optional**. You add a Feature only if you want. Although, if you create a `TeamManager` you have to create Teams, it's not optional anymore otherwise it wouldn't make any sense to have a TeamManager without teams. This is why Team is not a Feature (So it's not a SubFeature). This explains why the interface is named `MultiLinkable` and not `MultiSubFeature` as well.
 
 * StateChangeAction is not a SubFeature, for exactly the same reasons as `Team`
 
@@ -54,10 +54,10 @@ public class PlayingStateExample implements StateChangeAction, ItemActionnable {
 	public PlayingStateExample(MiniGameCore core) {
 		
 		this.items = new ArrayList<CustomItem>();
-		createEndItem(core);
+		createItem();
 	}
 	
-	private void createEndItem(MiniGameCore core) {
+	private void createItem() {
 		
 		ItemStack endItem = new ItemStack(Material.NETHER_STAR);
 		
@@ -65,13 +65,9 @@ public class PlayingStateExample implements StateChangeAction, ItemActionnable {
 			
 			@Override
 			public void execute(PlayerInteractEvent event) {
-				
-				GameDivision division = core.getFeature(GameDivision.class).get();
-				StateChangeAction endAction = division.getStateByIndex(division.getCurrentStepIndex() + 1);
-				((EndStateExample) endAction).setWinner(event.getPlayer());
-				
-				division.changeStep();
+                           // Actions to do
 			}
+
                 // "this" refers to the StateChangeExample
 		}.link(this);
 	}
@@ -79,7 +75,7 @@ public class PlayingStateExample implements StateChangeAction, ItemActionnable {
 	@Override
 	public void executeWhenSet() {
 
-		System.out.println("The Game has started !");
+		System.out.println("The State has changed !");
 	}
 
 	@Override
@@ -87,4 +83,4 @@ public class PlayingStateExample implements StateChangeAction, ItemActionnable {
 		return items;
 	}
 }
-``` These interfaces are just used to say "I have actions to execute that are linked to my StateChangeAction". If the ItemInteraction (in this example) is correctly linked, the program will automatically prepare the interactions with the defined items if the State is enabled
+``` These interfaces are just used to say "I have actions to execute that are linked to my StateChangeAction". If the ItemInteraction (in this example) is correctly linked, the program will automatically prepare the interactions with the defined items if the State is enabled. In other terms, as soon as PlayingStateExample is enabled, if a click occurs with a nether star, `execute(PlayerInteractEvent)` will be called
