@@ -34,7 +34,7 @@ public class OurNewSubFeature implements SubFeature {
     }
 
     public Class <? extends StandardFeature> getLinkedTo() {
-        return OurNewStandardFeature.class;
+        return ChatManager.class;
     }
 
 ```
