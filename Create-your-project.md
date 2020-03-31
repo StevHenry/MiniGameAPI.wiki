@@ -18,7 +18,7 @@ public class MiniGameMain extends JavaPlugin {
     public void onEnable() {
         
         MiniGameCore core = new MiniGameCore();
-        TeamManager tManager = new TeamManager();
+        TeamManager tManager = new TeamManager(core);
         tManager.addAsFeature();
 
         tManager.addNewTeam(new Team("Red team", ChatColor.RED, core));
